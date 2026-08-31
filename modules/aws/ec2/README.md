@@ -77,7 +77,7 @@ ssh admin@$(terraform output -raw instance_ip)
 
 ## Prerequisites
 
-- **Terraform/OpenTofu** >= 1.1
+- **OpenTofu** >= 1.12
 - **AWS CLI** configured with appropriate credentials
 - **VPC with appropriate networking**:
   - For public instances: Subnet with route to Internet Gateway
@@ -812,7 +812,7 @@ aws ec2 describe-images --image-ids <ami-id>
 
 | Name | Version |
 |------|---------|
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.1 |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.12 |
 | <a name="requirement_aws"></a> [aws](#requirement\_aws) | ~> 5.0 |
 | <a name="requirement_cloudinit"></a> [cloudinit](#requirement\_cloudinit) | ~> 2.3 |
 

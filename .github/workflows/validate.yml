@@ -19,7 +19,7 @@ jobs:
       - name: Setup OpenTofu
         uses: opentofu/setup-opentofu@v1
         with:
-          tofu_version: 1.8.3
+          tofu_version: 1.12.6
 
       - name: Check formatting
         run: |
@@ -50,7 +50,7 @@ jobs:
       - name: Setup OpenTofu
         uses: opentofu/setup-opentofu@v1
         with:
-          tofu_version: 1.8.3
+          tofu_version: 1.12.6
 
       - name: Initialize module
         working-directory: ${{ matrix.module }}

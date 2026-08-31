@@ -1,9 +1,12 @@
 terraform {
-  required_version = ">= 1.1"
+  required_version = ">= 1.12"
 
+  # Provider sources are fully qualified against registry.opentofu.org rather
+  # than the bare `hashicorp/<name>` shorthand, which resolves against whatever
+  # the default registry happens to be.
   required_providers {
     aws = {
-      source  = "hashicorp/aws"
+      source  = "registry.opentofu.org/hashicorp/aws"
       version = "~> 5.0"
     }
   }

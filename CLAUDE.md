@@ -33,6 +33,21 @@ Each module contains:
 - Use `tofu` commands in examples and scripts
 - The tool is OpenTofu, but files use standard `.tf` extension
 
+OpenTofu also supports a native `.tofu` extension, but this repository deliberately
+does **not** use it: `tflint` cannot parse `.tofu` files (the `tofu_tflint` pre-commit
+hook would silently lint nothing), and it would make modules invisible to Terraform
+consumers. Note that OpenTofu keeps `.terraform.lock.hcl` and the `.terraform/` data
+directory — there is no `.tofu.lock.hcl` — and there is no native `tofu {}` block;
+the `terraform {}` block is retained.
+
+**Provider and version pinning:**
+- Pin provider sources fully qualified: `registry.opentofu.org/<namespace>/<type>`,
+  not the bare `<namespace>/<type>` shorthand (which resolves against whatever the
+  default registry happens to be)
+- Minimum `required_version` for new or updated modules is `>= 1.12`
+- Pin the toolchain with a `.opentofu-version` file (currently `1.12.6`); the repo
+  root carries one so `tenv` resolves consistently outside a module directory
+
 ### 2. Conventional Commits
 
 This repository follows the [Conventional Commits specification](https://www.conventionalcommits.org/en/v1.0.0-beta.2/). All commits MUST adhere to this format:

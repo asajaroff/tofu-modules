@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **BREAKING**: `required_version` raised from `>= 1.1` to `>= 1.12`. The module now targets OpenTofu 1.12 (`.opentofu-version` bumped `1.10.7` → `1.12.6`); consumers on an older OpenTofu will need to upgrade.
+- **BREAKING**: provider sources are now fully qualified as `registry.opentofu.org/hashicorp/aws` and `registry.opentofu.org/hashicorp/cloudinit` instead of the bare `hashicorp/<name>` shorthand, which resolved against whatever the default registry happened to be. These addresses match what `.terraform.lock.hcl` already recorded, so no lock-file change was required.
+- `examples/custom-cloud-init/` follows the same version floor and provider addressing.
+
 ### Removed
 - Removed SSH key management entirely (`create_ssh_key`/`ssh_key_name` variables, `private_key`/`key_pair_name` outputs, `keys.tf`) — this had already happened in an untagged/unlogged commit at some point after `[1.0.1]` below; recording it now since docs and examples still referenced the removed variables/outputs until this pass fixed them. Use SSM (`enable_ssm`) or embed a key yourself via `custom_cloud_config`.
 
