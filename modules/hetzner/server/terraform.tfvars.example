@@ -1,0 +1,20 @@
+# Copy to terraform.tfvars (git-ignored) and adjust.
+# HCLOUD_TOKEN is intentionally not set here: export TF_VAR_HCLOUD_TOKEN from Bitwarden.
+
+# Required
+allow_ssh_ips       = ["203.0.113.10/32"]
+admin_user          = "admin"
+ssh_authorized_keys = ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... user@example.com"]
+
+# Optional (defaults shown)
+# github_user = "octocat" # also import this GitHub user's keys (default: null)
+# name        = "tests-iac"
+# location    = "hel1"
+# server_type = "cpx02"
+# volume_size = 200 # GB, can grow but never shrink
+# tags        = {}
+
+# Controls both delete and rebuild protection (Hetzner requires them to match).
+# true blocks tofu destroy/replace; set to false, apply, then replace/destroy.
+# The variable's default is true, so this example opts out.
+delete_protection = false

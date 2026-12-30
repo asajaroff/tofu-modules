@@ -42,6 +42,7 @@ jobs:
           - modules/aws/s3
           - modules/digitalocean/kubernetes
           - modules/digitalocean/vpc
+          - modules/hetzner/server
       fail-fast: false
     steps:
       - name: Checkout code
