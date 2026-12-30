@@ -6,6 +6,7 @@ Complete catalog of all OpenTofu/Terraform modules in this repository.
 
 - [AWS Modules](#aws-modules)
 - [DigitalOcean Modules](#digitalocean-modules)
+- [Hetzner Modules](#hetzner-modules)
 - [Azure Modules](#azure-modules)
 - [GCP Modules](#gcp-modules)
 
@@ -195,6 +196,37 @@ module "vpc" {
 
 ---
 
+## Hetzner Modules
+
+### Compute
+
+#### Server
+**Status:** 🚧 Unreleased (no tag yet)
+**Version:** v1.0.0 (planned)
+**Path:** `modules/hetzner/server`
+
+Hardened Debian 13 Hetzner Cloud server:
+- cloud-init user, SSH keys, fail2ban, unattended-upgrades and sshd hardening
+- SSH-only firewall restricted to `allow_ssh_ips`
+- Raw data volume (LUKS setup documented)
+- Delete/rebuild protection toggle
+
+**Usage:**
+```hcl
+module "server" {
+  source = "git::https://github.com/asajaroff/tofu-modules.git//modules/hetzner/server?ref=hetzner/server/v1.0.0"
+
+  HCLOUD_TOKEN        = var.hcloud_token
+  allow_ssh_ips       = ["203.0.113.10/32"]
+  admin_user          = "admin"
+  ssh_authorized_keys = ["ssh-ed25519 AAAA... user@example.com"]
+}
+```
+
+[View Documentation](./modules/hetzner/server/README.md)
+
+---
+
 ## Azure Modules
 
 **Status:** 📋 Planned
@@ -280,12 +312,13 @@ See [TAGGING.md](./docs/TAGGING.md) for complete versioning guidelines.
 ### By Cloud Provider
 - **AWS**: Most comprehensive, 7 modules (3 production-ready)
 - **DigitalOcean**: 2 production-ready modules
+- **Hetzner**: 1 module (server)
 - **Azure**: Coming soon
 - **GCP**: Coming soon
 
 ### By Use Case
 - **Static Website**: `aws/cloudfront-s3-static-site`
-- **Virtual Machines**: `aws/ec2`
+- **Virtual Machines**: `aws/ec2`, `hetzner/server`
 - **Kubernetes**: `digitalocean/kubernetes`
 - **Networking**: `digitalocean/vpc`, `aws/route53`
 
