@@ -1,5 +1,21 @@
+locals {
+  # Firewall modes: create one (default), attach an existing one by name, or none.
+  create_firewall = var.enable_firewall && var.existing_firewall_name == null
+  firewall_id = (
+    !var.enable_firewall ? null :
+    var.existing_firewall_name != null ? data.hcloud_firewall.existing[0].id :
+    hcloud_firewall.ssh[0].id
+  )
+}
+
+data "hcloud_firewall" "existing" {
+  count = var.enable_firewall && var.existing_firewall_name != null ? 1 : 0
+  name  = var.existing_firewall_name
+}
+
 resource "hcloud_firewall" "ssh" {
-  name = "${var.name}-ssh"
+  count = local.create_firewall ? 1 : 0
+  name  = "${var.name}-ssh"
 
   rule {
     direction  = "in"
@@ -13,6 +29,18 @@ resource "hcloud_firewall" "ssh" {
     protocol   = "icmp"
     source_ips = ["0.0.0.0/0", "::/0"]
   }
+
+  lifecycle {
+    precondition {
+      condition     = length(var.allow_ssh_ips) > 0
+      error_message = "allow_ssh_ips must contain at least one CIDR when the module creates the firewall, otherwise SSH is unreachable."
+    }
+  }
+}
+
+moved {
+  from = hcloud_firewall.ssh
+  to   = hcloud_firewall.ssh[0]
 }
 
 resource "hcloud_server" "this" {
@@ -30,7 +58,7 @@ resource "hcloud_server" "this" {
   delete_protection  = var.delete_protection
   rebuild_protection = var.delete_protection
 
-  firewall_ids = [hcloud_firewall.ssh.id]
+  firewall_ids = local.firewall_id == null ? [] : [local.firewall_id]
   user_data = templatefile("${path.module}/templates/user_data.yaml.tpl", {
     name                = var.name
     location            = var.location

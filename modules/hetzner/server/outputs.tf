@@ -34,6 +34,6 @@ output "volume_id" {
 }
 
 output "firewall_id" {
-  description = "ID of the SSH firewall, to attach to other servers or extend with rules"
-  value       = hcloud_firewall.ssh.id
+  description = "ID of the firewall attached to the server (created or existing), or null when enable_firewall is false"
+  value       = local.firewall_id
 }

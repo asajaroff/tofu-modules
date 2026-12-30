@@ -54,14 +54,22 @@ variable "volume_size" {
   }
 }
 
+variable "enable_firewall" {
+  type        = bool
+  default     = true
+  description = "Attach a Hetzner firewall to the server. When true the module creates one, or uses existing_firewall_name. When false the server has no network firewall"
+}
+
+variable "existing_firewall_name" {
+  type        = string
+  default     = null
+  description = "Name of an existing Hetzner firewall to attach instead of creating one. allow_ssh_ips is ignored when set. Ignored when enable_firewall is false"
+}
+
 variable "allow_ssh_ips" {
   type        = list(string)
-  description = "CIDRs allowed to reach SSH (22/tcp), e.g. [\"203.0.113.10/32\"]"
-
-  validation {
-    condition     = length(var.allow_ssh_ips) > 0
-    error_message = "allow_ssh_ips must contain at least one CIDR, otherwise SSH is unreachable."
-  }
+  default     = []
+  description = "CIDRs allowed to reach SSH (22/tcp), e.g. [\"203.0.113.10/32\"]. Required (at least one) when the module creates the firewall; unused otherwise"
 
   validation {
     condition     = alltrue([for cidr in var.allow_ssh_ips : can(cidrhost(cidr, 0))])
